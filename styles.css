@@ -491,6 +491,193 @@ p {
   color: var(--blue);
 }
 
+/* ZHORP / 諾克斯島 */
+.zhorp-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-column: 1 / -1;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 92px;
+  color: var(--white);
+  background: linear-gradient(110deg, #0c1424 8%, #161723 55%, #3f1e24);
+}
+
+.zhorp-emblem {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  isolation: isolate;
+  background: radial-gradient(circle, #dd452b55, transparent 71%);
+}
+
+.zhorp-emblem::before,
+.zhorp-emblem::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.zhorp-emblem::before {
+  width: min(59%, 254px);
+  background: linear-gradient(#f76b42, #b62222 70%, #82151c);
+  box-shadow: 0 0 70px #fe4b2438;
+}
+
+.zhorp-emblem::after {
+  width: min(78%, 342px);
+  border: 1px dashed #ffae8045;
+  outline: 1px solid #ffae8026;
+  outline-offset: 22px;
+}
+
+.zhorp-emblem img {
+  display: block;
+  width: min(73%, 310px);
+  height: auto;
+  filter: drop-shadow(0 8px 12px #07081566);
+}
+
+.zhorp-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(28px, 4vw, 52px) 0 clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px);
+}
+
+.zhorp-label,
+.zhorp-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zhorp-label {
+  margin-bottom: 14px;
+  color: #ff9776;
+}
+
+.zhorp-label span,
+.zhorp-hours span + span {
+  padding-left: 12px;
+  border-left: 1px solid #ffffff54;
+  color: #e2dfdf;
+  line-height: 1.3;
+}
+
+.zhorp-project h2 {
+  margin-bottom: 16px;
+  color: var(--white);
+  font-size: clamp(36px, 4vw, 50px);
+}
+
+.zhorp-project h2 span {
+  display: inline-block;
+  margin-left: .2em;
+  color: #ff9776;
+  font-size: .54em;
+  letter-spacing: .06em;
+}
+
+.zhorp-story {
+  max-width: 31em;
+  margin-bottom: 20px;
+  color: #e1e2e9;
+  font-size: 17px;
+}
+
+.zhorp-hours {
+  margin-bottom: 24px;
+  color: #f7f7fb;
+  font-variant-numeric: tabular-nums;
+}
+
+.zhorp-hours svg {
+  color: #ff9776;
+}
+
+.zhorp-link {
+  gap: 12px;
+  color: #211319;
+  background: #ff9776;
+}
+
+.zhorp-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.zhorp-link:hover {
+  transform: none;
+  background: #ffb69d;
+}
+
+.zhorp-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .manifesto-card.zhorp-project {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    background: linear-gradient(#3f1e24, #171623 42%, #0c1424);
+  }
+
+  .zhorp-emblem {
+    grid-column: 1;
+    height: 240px;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 85%, transparent);
+  }
+
+  .zhorp-emblem img {
+    width: 214px;
+  }
+
+  .zhorp-emblem::before {
+    width: 174px;
+  }
+
+  .zhorp-emblem::after {
+    width: 236px;
+  }
+
+  .zhorp-copy {
+    grid-row: 2;
+    padding: 8px clamp(18px, 5.5vw, 38px) 30px;
+  }
+
+  .zhorp-project h2 {
+    font-size: clamp(24px, 7.8vw, 36px);
+  }
+
+  .zhorp-label,
+  .zhorp-hours {
+    gap: 6px 8px;
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
+
+  .zhorp-story {
+    font-size: 16px;
+  }
+
+  .zhorp-link {
+    width: 100%;
+  }
+}
+
 .manifesto-card.mochi-project {
   grid-column: 1 / -1;
   min-height: auto;
