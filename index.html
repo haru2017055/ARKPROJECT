@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a0c0e">
+  <meta name="theme-color" content="#ffffff">
   <title>ARK PROJECT 方舟計劃｜台灣 FiveM 角色扮演社群</title>
   <meta name="description" content="探索方舟計劃旗下的五個 FiveM 角色扮演企劃、審核方式與合作夥伴。現正招募長期合作主機商，歡迎提供遊戲伺服器方案。">
   <link rel="canonical" href="https://arkprojecttw.com/">
-  <meta property="og:title" content="ARK PROJECT 方舟計劃｜每一座城市，都有你的故事">
-  <meta property="og:description" content="從城市日常到末日求生，和我們一起演出下一幕。現正招募長期合作主機商。">
-  <meta property="og:image" content="https://arkprojecttw.com/assets/city-sunset.webp">
+  <meta property="og:title" content="ARK PROJECT 方舟計劃｜乘風破浪 力排眾議">
+  <meta property="og:description" content="我們想成為台服第一清流。現正招募長期合作主機商。">
+  <meta property="og:image" content="https://arkprojecttw.com/assets/ark-wave.webp">
   <meta property="og:url" content="https://arkprojecttw.com/">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/ark-logo.png" type="image/png">
-  <link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/brush.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=ark-cinema-1">
+  <link rel="preload" href="assets/motto.webp" as="image">
+  <script src="theme.js?v=ark-tide-2"></script>
+  <link rel="stylesheet" href="styles.css?v=ark-tide-2">
   <noscript><style>#hosting .actions,#partners .inline{display:none}</style></noscript>
-  <script src="script.js?v=ark-cinema-1" defer></script>
+  <script src="script.js?v=ark-tide-1" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -32,6 +32,10 @@
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6z"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5zM8.5 11.5l2.5 2.6 4.8-5"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13m-5-10h10M3 14q2 7 9 8 7-1 9-8m-18 4v-4l4 1m10 0 4-1v4"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6z"/><path d="m10.5 10.5 3 3"/></symbol>
+    <symbol id="surf" viewBox="0 0 36 24"><path d="M2 8Q6 4 10 8t8 0 8 0 8 0M2 14q4-4 8 0t8 0 8 0 8 0M2 20q4-4 8 0t8 0 8 0 8 0"/></symbol>
+    <symbol id="shout" viewBox="0 0 24 24"><path d="M5 9h3l11-5v16L8 15H5a3 3 0 0 1 0-6zm0 6 2 6h4l-2-5M8 9v6m13-5q2 2 0 4"/></symbol>
   </svg>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="site-header">
@@ -48,8 +52,12 @@
         <a class="mobile-only" href="#sponsor">贊助我們</a>
       </nav>
       <div class="header-actions">
-        <a class="recruit" href="#hosting"><svg class="icon" aria-hidden="true"><use href="#server"></use></svg> 主機商招募</a>
         <a class="support-link" href="#sponsor" aria-label="贊助我們"><svg class="icon" aria-hidden="true"><use href="#heart"></use></svg><span>贊助我們</span></a>
+        <a class="recruit" href="#hosting"><svg class="icon" aria-hidden="true"><use href="#server"></use></svg> 主機商招募</a>
+        <button class="theme-toggle" type="button" hidden aria-label="切換至深色模式">
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/><path d="M17.5 3v5M15 5.5h5"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
         <button class="nav-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navigation" hidden>
           <span></span><span></span>
         </button>
@@ -58,38 +66,46 @@
   </header>
   <main id="main">
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <img class="key-art" src="assets/city-sunset.webp" alt="" width="1942" height="809" fetchpriority="high">
+      <div class="key-art" aria-hidden="true"></div>
       <div class="shell">
-        <p class="eyebrow">FiveM Roleplay Network</p>
-        <h1 id="hero-title">每一座城市，<br>都有<em>你的故事。</em></h1>
-        <p class="lead">方舟計劃串聯台灣的 FiveM 角色扮演社群。<br>從城市日常到末日求生，和其他玩家一起演出下一幕。</p>
-        <div class="actions">
-          <a class="btn gold" href="#series">探索旗下企劃 <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></a>
-          <a class="btn line" href="#audit"><svg class="icon" aria-hidden="true"><use href="#book"></use></svg> 審核須知</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#anchor"></use></svg> <span>ARK PROJECT</span><i></i>FiveM Roleplay</p>
+          <h1 id="hero-title"><img src="assets/motto.webp" width="1774" height="887" alt="乘風破浪 力排眾議"></h1>
+          <p class="lead">我們想成為台服第一清流。<br>從每一次認真開戲、用心接戲開始。</p>
+          <div class="actions">
+            <a class="btn blue" href="#series"><svg class="icon" aria-hidden="true"><use href="#compass"></use></svg> 探索旗下企劃</a>
+            <a class="btn line" href="#audit"><svg class="icon" aria-hidden="true"><use href="#book"></use></svg> 審核須知</a>
+          </div>
         </div>
       </div>
     </section>
+    <aside class="notice">
+      <a href="#hosting" class="shell">
+        <svg class="icon" aria-hidden="true"><use href="#shout"></use></svg> <span>合作招募</span><b>方舟計劃徵求長期合作主機商</b><em>查看合作內容 <svg class="icon" aria-hidden="true"><use href="#right"></use></svg></em>
+      </a>
+    </aside>
     <section id="series" class="shell projects" aria-label="ARK 運營系列">
       <div class="section-head">
-        <h2>旗下企劃 <small>Our projects</small></h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="#surf"></use></svg> 旗下企劃 <small>Our projects</small></h2>
         <div class="pager" hidden>
           <span class="counter" aria-hidden="true"><b>01</b> / 05</span>
           <button type="button" aria-label="上一個企劃" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
           <button type="button" aria-label="下一個企劃" data-step="1"><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></button>
         </div>
       </div>
+      <div class="logbook">
       <nav class="posters" aria-label="選擇企劃">
-        <a href="#ark" style="--pos:0%"><span>章節式劇情 RP</span><strong>ARK PROJECT</strong></a>
-        <a href="#yiyantang" style="--pos:25%"><span>多元素 RP</span><strong>一言堂</strong></a>
-        <a href="#zhorp" style="--pos:50%"><span>末日生存 RP</span><strong>喪屍先等等</strong></a>
-        <a href="#mochi" style="--pos:75%"><span>城市生活 RP</span><strong>麻糬新紀元</strong></a>
-        <a href="#bear" style="--pos:100%"><span>輕扮演 RP</span><strong>大熊寶殿</strong></a>
+        <a href="#ark"><i>01</i><strong>ARK PROJECT</strong><span>章節式劇情 RP</span><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+        <a href="#yiyantang"><i>02</i><strong>一言堂</strong><span>多元素 RP</span><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+        <a href="#zhorp"><i>03</i><strong>喪屍先等等</strong><span>末日生存 RP</span><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+        <a href="#mochi"><i>04</i><strong>麻糬新紀元</strong><span>城市生活 RP</span><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
+        <a href="#bear"><i>05</i><strong>大熊寶殿</strong><span>輕扮演 RP</span><svg class="icon" aria-hidden="true"><use href="#right"></use></svg></a>
       </nav>
       <div class="details" aria-live="polite" aria-atomic="true">
         <article id="ark">
           <img src="assets/ark-logo.png" alt="" width="100" height="100">
           <div>
-            <h2>ARKPROJECT. 劇情 RP</h2>
+            <h2>ARK PROJECT 劇情 RP</h2>
             <p>在同一個架空世界裡，從不同年代開啟新章節。每一章都有主線，角色說的每一句話、做的每個決定，都要符合當時的世界觀。</p>
             <p class="hours"><svg class="icon" aria-hidden="true"><use href="#clock"></use></svg> 17:00 至翌日 05:00　每週四休服　免費參與</p>
           </div>
@@ -133,16 +149,19 @@
           <a class="go" href="https://www.twitch.tv/jsvtuber" target="_blank" rel="noopener noreferrer">前往花臂熊 Twitch <svg class="icon" aria-hidden="true"><use href="#out"></use></svg></a>
         </article>
       </div>
+      </div>
     </section>
     <section id="hosting" class="hosting" aria-labelledby="host-title">
       <div class="shell">
-        <p class="eyebrow">Hosting partnership</p>
+        <div class="host-copy">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#server"></use></svg> Hosting partnership</p>
         <h2 id="host-title">招募長期合作主機商</h2>
-        <p>旗下 FiveM 企劃需要穩定的遊戲主機。<br>我們重視台灣玩家的連線品質、尖峰時段的穩定度與技術支援速度。</p>
+        <p>我們為旗下 FiveM 企劃尋找長期合作夥伴，重視台灣玩家的連線品質、尖峰時段的穩定度與技術支援速度。</p>
         <p>歡迎來信介紹機房位置、主機規格、網路防護、支援時段與長期報價。</p>
+        </div>
         <noscript><p>主機合作請來信 <a class="inline" href="mailto:arkproject.202404@gmail.com?subject=FiveM%20Hosting%20Partnership">arkproject.202404@gmail.com</a></p></noscript>
         <div class="actions">
-          <a class="btn gold" href="mailto:arkproject.202404@gmail.com?subject=%E3%80%90%E9%95%B7%E6%9C%9F%E4%B8%BB%E6%A9%9F%E5%90%88%E4%BD%9C%E3%80%91ARK%20PROJECT%20%C3%97%20&amp;body=ARK%20PROJECT%20%E5%9C%98%E9%9A%8A%E6%82%A8%E5%A5%BD%EF%BC%8C%0D%0A%0D%0A%E6%88%91%E5%80%91%E6%83%B3%E6%B4%BD%E8%AB%87%20FiveM%20%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%95%B7%E6%9C%9F%E4%B8%BB%E6%A9%9F%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E5%80%91%E7%9A%84%E6%8F%90%E6%A1%88%E3%80%82%0D%0A%0D%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%E8%88%87%E5%AE%98%E7%B6%B2%E3%80%80%0D%0A%E6%A9%9F%E6%88%BF%E4%BD%8D%E7%BD%AE%E8%88%87%E5%8F%B0%E7%81%A3%E9%80%A3%E7%B7%9A%E5%93%81%E8%B3%AA%E3%80%80%0D%0ACPU%E3%80%81%E8%A8%98%E6%86%B6%E9%AB%94%E8%88%87%E5%84%B2%E5%AD%98%E8%A6%8F%E6%A0%BC%E3%80%80%0D%0A%E9%A0%BB%E5%AF%AC%E8%88%87%E7%B6%B2%E8%B7%AF%E9%98%B2%E8%AD%B7%E3%80%80%0D%0A%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4%E6%99%82%E6%AE%B5%E8%88%87%E5%9B%9E%E6%87%89%E6%96%B9%E5%BC%8F%E3%80%80%0D%0A%E9%95%B7%E6%9C%9F%E6%96%B9%E6%A1%88%E8%88%87%E5%A0%B1%E5%83%B9%E3%80%80%0D%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%E8%88%87%E5%9B%9E%E8%A6%86%E6%96%B9%E5%BC%8F%E3%80%80"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg> 撰寫合作信</a>
+          <a class="btn timber" href="mailto:arkproject.202404@gmail.com?subject=%E3%80%90%E9%95%B7%E6%9C%9F%E4%B8%BB%E6%A9%9F%E5%90%88%E4%BD%9C%E3%80%91ARK%20PROJECT%20%C3%97%20&amp;body=ARK%20PROJECT%20%E5%9C%98%E9%9A%8A%E6%82%A8%E5%A5%BD%EF%BC%8C%0D%0A%0D%0A%E6%88%91%E5%80%91%E6%83%B3%E6%B4%BD%E8%AB%87%20FiveM%20%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%95%B7%E6%9C%9F%E4%B8%BB%E6%A9%9F%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E5%80%91%E7%9A%84%E6%8F%90%E6%A1%88%E3%80%82%0D%0A%0D%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%E8%88%87%E5%AE%98%E7%B6%B2%E3%80%80%0D%0A%E6%A9%9F%E6%88%BF%E4%BD%8D%E7%BD%AE%E8%88%87%E5%8F%B0%E7%81%A3%E9%80%A3%E7%B7%9A%E5%93%81%E8%B3%AA%E3%80%80%0D%0ACPU%E3%80%81%E8%A8%98%E6%86%B6%E9%AB%94%E8%88%87%E5%84%B2%E5%AD%98%E8%A6%8F%E6%A0%BC%E3%80%80%0D%0A%E9%A0%BB%E5%AF%AC%E8%88%87%E7%B6%B2%E8%B7%AF%E9%98%B2%E8%AD%B7%E3%80%80%0D%0A%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4%E6%99%82%E6%AE%B5%E8%88%87%E5%9B%9E%E6%87%89%E6%96%B9%E5%BC%8F%E3%80%80%0D%0A%E9%95%B7%E6%9C%9F%E6%96%B9%E6%A1%88%E8%88%87%E5%A0%B1%E5%83%B9%E3%80%80%0D%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%E8%88%87%E5%9B%9E%E8%A6%86%E6%96%B9%E5%BC%8F%E3%80%80"><svg class="icon" aria-hidden="true"><use href="#mail"></use></svg> 撰寫合作信</a>
           <div class="address">
             <span id="email">arkproject.202404@gmail.com</span>
             <button type="button" id="copy-email" aria-label="複製合作信箱" title="複製信箱" hidden><svg class="icon" aria-hidden="true"><use href="#copy"></use></svg></button>
@@ -235,6 +254,10 @@
       <nav aria-label="頁尾導覽">
         <a href="#hosting">主機商招募</a><a href="#partners">合作服申請</a><a href="#recommend">五星推薦</a>
       </nav>
+      <button class="theme-follow" type="button" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-5 0h10"/></svg>
+        <span>跟隨系統</span>
+      </button>
       <a href="#home" class="top">回到頂部 <svg class="icon" aria-hidden="true"><use href="#down"></use></svg></a>
     </div>
   </footer>
